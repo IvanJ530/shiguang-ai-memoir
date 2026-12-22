@@ -1,0 +1,15 @@
+# 这个仓库是公开的，只放网站和说明。文件夹里的其他资料默认都不提交
+/*
+!/.gitignore
+!/README.md
+!/人生日记网站/
+/人生日记网站/参考/
+# 密钥和本机数据
+config.env
+/人生日记网站/data/
+ngrok.exe
+node_modules/
+*.zip
+# 系统文件
+Thumbs.db
+desktop.ini
