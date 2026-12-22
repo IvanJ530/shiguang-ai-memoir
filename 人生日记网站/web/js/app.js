@@ -78,7 +78,7 @@ async function connect() {
   const h = await fetch('api/health').then(r => r.ok ? r.json() : null).catch(() => null);
   if (h?.app !== 'rensheng-riji') return;
   if (h.login) return sheet('请输入口令', '<label for="code">口令显示在电脑的启动窗口里</label><input id="code" inputmode="numeric" autocomplete="current-password">', btn('进入', 'login', 'check'));
-  api = { ...Backend, ai: h.ai };
+  api = { ...Backend, ai: h.ai, asr: h.asr };
   try { await pull(true); render(); } catch { api = null; toast('本地服务没有回应，内容先存在这台设备里。'); }
 }
 addEventListener('visibilitychange', () => { if (!document.hidden && api && !iv && !['write', 'review', 'setup'].includes(route())) pull().then(() => render()).catch(() => {}); });
@@ -543,7 +543,7 @@ const act = {
   free() { const b = S.task.book; startTask(b, FREE); render(); },
   add() { startTask('sample', { id: null, chap: '我的故事', name: '我的一篇故事', qs: [DEMO.q[0]] }); go('tell'); },
   consent() {
-    $('#ready').innerHTML = `<p class="consent">${api?.ai ? '录音存在运行这个网站的电脑上，并会发给谷歌 Gemini 转成文字和追问。免费版的内容可能被谷歌用来改进产品，请先别讲隐私。' : '录音只存在这台设备的浏览器里。转成文字用的是浏览器自带的服务，声音可能会传给浏览器厂商。'}最长 30 分钟，随时可结束。</p><div class="two">${btn('先不讲', 'unready', '', 'line')}${btn('同意并接通', 'voice', 'mic')}</div>${link('先看一段模拟采访', 'demo', 'play')}`;
+    $('#ready').innerHTML = `<p class="consent">${api?.ai && api.asr ? '录音存在运行这个网站的电脑上，也在那里转成文字。文字会发给谷歌 Gemini 追问和整理；本地转写出错时，才会把录音发给它。免费版的内容可能被谷歌用来改进产品，请先别讲隐私。' : api?.ai ? '录音存在运行这个网站的电脑上，并会发给谷歌 Gemini 转成文字和追问。免费版的内容可能被谷歌用来改进产品，请先别讲隐私。' : '录音只存在这台设备的浏览器里。转成文字用的是浏览器自带的服务，声音可能会传给浏览器厂商。'}最长 30 分钟，随时可结束。</p><div class="two">${btn('先不讲', 'unready', '', 'line')}${btn('同意并接通', 'voice', 'mic')}</div>${link('先看一段模拟采访', 'demo', 'play')}`;
   },
   unready() { render(); },
   voice() { const o = new Interview(S.task.fuq || S.task.q, ui); o.topic = S.task.name; beginVoice(o); },

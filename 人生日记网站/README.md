@@ -11,13 +11,13 @@ Windows 双击 `start.bat`，其他系统运行 `node server.js`，然后打开 
 ## 文件
 
 - `server.js`：后端，只用 Node.js 自带模块，不用安装依赖
-- `web/`：网页。`js/data.js` 是话题和样书文字，`js/media.js` 是录音和采访，`js/app.js` 是页面和操作
+- `web/`：网页。`js/data.js` 是话题和样书文字，`js/media.js` 是录音和采访，`js/app.js` 是页面和操作；`compare.html` 用来比较本地模型和 Gemini 的听写
 - `data/`：讲述内容（`state.json`）和录音（`audio/`），启动后自动生成，不进 Git，请自行备份
 - `config.env`：密钥，不进 Git
 
 ## 现在能做的
 
-- 说一段停下来，Gemini 转成文字并追问；讲完由 Gemini 整理成稿，本人确认才收进书里
+- 说一段停下来，由本地模型或 Gemini 转成文字，再由 Gemini 追问；讲完由 Gemini 整理成稿，本人确认才收进书里
 - 几台设备打开同一个网址，看到的是同一份内容
 - 没填密钥时可以用文字讲述，其余功能照常
 

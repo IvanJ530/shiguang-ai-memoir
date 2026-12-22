@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>听写对比 · 人生日记</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<style>
+main{max-width:62rem;margin:0 auto;padding:2rem 1.25rem 4rem;display:block}
+h2{margin:0 0 .5rem}.b{margin:0}
+.acts2{display:flex;flex-wrap:wrap;gap:.75rem;margin:1rem 0}.acts2 .b{flex:0 1 auto}
+select{width:100%;min-height:3rem;font:inherit;color:inherit;background:#fff;border:1px solid #d9d6c9;border-radius:.75rem;padding:.5rem .75rem}
+audio{display:block;width:100%;margin-top:1rem}
+.pair{display:grid;gap:1rem;margin-top:1.5rem}@media(min-width:760px){.pair{grid-template-columns:1fr 1fr}}
+.pair .panel{margin:0}.out{white-space:pre-wrap;overflow-wrap:anywhere;font-size:1.0625rem;line-height:1.9;min-height:4rem;margin:.75rem 0 0}
+a{color:#96432a;text-underline-offset:.25em}
+.out mark{background:#f3d9c9;color:inherit;border-radius:.2rem;padding:0 .1rem}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">‹ 返回人生日记</a></p>
+  <h1>听写对比</h1>
+  <p class="sub">同一段录音，让本地模型和 Gemini 各听一遍。点“开始对比”会把录音发给谷歌 Gemini，请用虚构内容。</p>
+  <div class="panel">
+    <label for="pick">选一段录音</label>
+    <select id="pick"></select>
+    <div class="acts2">
+      <button class="b main" id="rec" type="button">现录一段</button>
+      <button class="b line" id="up" type="button">上传音频文件</button>
+      <input type="file" id="file" accept="audio/*,.m4a,.mp3,.wav,.webm,.ogg" hidden>
+    </div>
+    <audio id="play" controls hidden></audio>
+    <label for="ref">实际说的话（选填）</label>
+    <textarea id="ref" rows="4" placeholder="把原话写在这里，就能算出各错了多少字，并标出不一样的地方"></textarea>
+    <div class="acts2"><button class="b main" id="go" type="button">开始对比</button></div>
+    <p class="sub" id="msg" role="status"></p>
+  </div>
+  <div class="pair">
+    <section class="panel"><h2>本地模型</h2><p class="sub" id="ls">还没有结果</p><p class="out" id="lt"></p></section>
+    <section class="panel"><h2>Gemini</h2><p class="sub" id="gs">还没有结果</p><p class="out" id="gt"></p></section>
+  </div>
+</main>
+<script src="js/compare.js"></script>
+</body>
+</html>

@@ -57,6 +57,23 @@ git clone https://github.com/IvanJ530/shiguang-ai-memoir.git
 
 免费额度有限，也常常繁忙，网站会自动换备用模型再试。免费版的内容可能被谷歌用于改进产品，**请不要放真实客户的录音和资料**。
 
+## 用本地模型转文字（可选）
+
+不接本地模型，录音由 Gemini 听；接了以后，录音在自己的电脑上转成文字，**只有文字发给 Gemini** 追问和成稿。本地模型没启动或出错时，会自动换回 Gemini 听录音。
+
+网站需要一个跑在本机的转写接口（这个仓库里不带），满足两条就能接：
+
+- `GET /health`：准备好了就返回 200
+- `POST /transcribe?language=Chinese`：请求体是音频文件，返回 JSON，例如 `{"text":"转好的文字","audio_seconds":30,"seconds":3.5,"truncated":false}`
+
+我们用的是 [Qwen3-ASR 1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B-hf)，在 8GB 显存的 NVIDIA 显卡上约占 4 到 5GB。接口启动后，在 `config.env` 里填：
+
+```ini
+ASR_URL=http://127.0.0.1:8790
+```
+
+**比较谁听得准：** 打开 http://localhost:8787/compare.html ，现录、上传或选一段录音，本地模型和 Gemini 会各听一遍。写上原话，还能算出各错了多少字。这一步会把录音发给 Gemini。
+
 ## 让别人从外网打开（可选）
 
 1. 注册 [ngrok](https://dashboard.ngrok.com/signup)。
@@ -89,6 +106,8 @@ git clone https://github.com/IvanJ530/shiguang-ai-memoir.git
 | --- | --- | --- |
 | `GEMINI_API_KEY` | Gemini 密钥 | 空 |
 | `PROXY` | 连接 Gemini 用的代理地址 | 空，不走代理 |
+| `ASR_URL` | 本地转写接口的地址 | 空，由 Gemini 听录音 |
+| `ASR_START` | 本地转写的启动文件，启动网站时一起打开（仅 Windows） | 空，自己启动 |
 | `NGROK_URL` | 外网网址 | 空，只在本机用 |
 | `NGROK_AUTHTOKEN` | ngrok 的 authtoken | 空，用本机已登录的 ngrok |
 | `ACCESS_CODE` | 外网口令，见上表 | 空，自动生成 |
@@ -112,7 +131,7 @@ git clone https://github.com/IvanJ530/shiguang-ai-memoir.git
 
 ## 数据存在哪里
 
-讲述内容和录音在 `人生日记网站/data/`，只在运行网站的电脑上，不会提交到 Git，请自己备份。用语音讲述时，录音和文字会发给 Gemini 处理。
+讲述内容和录音在 `人生日记网站/data/`，只在运行网站的电脑上，不会提交到 Git，请自己备份。用语音讲述时，录音和文字会发给 Gemini 处理；接了本地模型，正常情况下只发文字。
 
 目前所有人共用一份内容，没有分账号，适合自己测试，还不能直接给真实客户用。
 
